@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SpendTrack - Expense Manager</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="authScreen" class="auth-screen">
+    <div class="auth-card">
+        <div class="logo">
+            💰
+        </div>
+        <h1 id="authTitle">
+            SpendTrack
+        </h1>
+        <p class="subtitle"
+           id="authSubtitle">
+            Manage your daily expenses easily
+        </p>
+        <form id="loginForm">
+            <div class="form-group">
+                <label>Email</label>
+                <input
+                    type="email"
+                    id="loginEmail"
+                    placeholder="Enter email"
+                    required
+                >
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="Enter password"
+                    required
+                >
+            </div>
+            <button
+                type="submit"
+                class="primary-btn">
+                Login
+            </button>
+        </form>
+        <form
+            id="registerForm"
+            style="display:none;">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input
+                    type="text"
+                    id="registerName"
+                    placeholder="Enter your name"
+                    required
+                >
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input
+                    type="email"
+                    id="registerEmail"
+                    placeholder="Enter email"
+                    required
+                >
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input
+                    type="password"
+                    id="registerPassword"
+                    placeholder="Minimum 6 characters"
+                    minlength="6"
+                    required
+                >
+            </div>
+            <div class="form-group">
+                <label>Confirm Password</label>
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="Confirm password"
+                    required
+                >
+            </div>
+            <button
+                type="submit"
+                class="primary-btn">
+                Create Account
+            </button>
+        </form>
+        <p id="authMessage"
+           class="message">
+        </p>
+        <p class="switch-text"
+           id="switchText">
+            Don't have an account?
+            <span onclick="showRegister()">
+                Register
+            </span>
+        </p>
+    </div>
+</div>
+<div id="app" class="app">
+    <aside class="sidebar">
+        <h2>💰 SpendTrack</h2>
+        <button onclick="showSection('dashboard')">
+            🏠 Dashboard
+        </button>
+        <button onclick="showSection('addExpense')">
+            ➕ Add Expense
+        </button>
+        <button onclick="showSection('history')">
+            📋 Expense History
+        </button>
+        <button onclick="showSection('budget')">
+            💰 Monthly Budget
+        </button>
+        <button onclick="showSection('reports')">
+            📊 Reports
+        </button>
+        <button
+            class="logout-btn"
+            onclick="logout()">
+            🚪 Logout
+        </button>
+    </aside>
+    <main class="main">
+        <section
+            id="dashboard"
+            class="section active">
+            <div class="welcome">
+                <h1>
+                    Welcome,
+                    <span id="userName"></span>
+                    👋
+                </h1>
+                <p>
+                    Here's your spending overview.
+                </p>
+            </div>
+            <div class="cards">
+                <div class="card">
+                    <h3>Today's Expense</h3>
+                    <h2 id="todayTotal">
+                        ₹0
+                    </h2>
+                </div>
+                <div class="card">
+                    <h3>This Week</h3>
+                    <h2 id="weekTotal">
+                        ₹0
+                    </h2>
+                </div>
+                <div class="card">
+                    <h3>This Month</h3>
+                    <h2 id="monthTotal">
+                        ₹0
+                    </h2>
+                </div>
+                <div class="card">
+                    <h3>Budget Remaining</h3>
+                    <h2 id="budgetRemaining">
+                        ₹0
+                    </h2>
+                </div>
+            </div>
+            <div class="content-box">
+                <h2>
+                    💡 Smart Spending Insight
+                </h2>
+                <div class="insight">
+                    <h3>
+                        Spending Analysis
+                    </h3>
+                    <p id="insightText">
+                        Add some expenses to get insights.
+                    </p>
+                </div>
+            </div>
+            <div class="content-box">
+                <h2>
+                    Recent Expenses
+                </h2>
+                <div
+                    id="recentExpenses"
+                    class="expense-list">
+                </div>
+            </div>
+        </section>
+        <section
+            id="addExpense"
+            class="section">
+            <h1>
+                Add Expense
+            </h1>
+            <div class="content-box">
+                <form
+                    id="expenseForm"
+                    class="expense-form">
+                    <input
+                        type="hidden"
+                        id="expenseId"
+                    >
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>
+                                Amount
+                            </label>
+                            <input
+                                type="number"
+                                id="amount"
+                                placeholder="₹ Amount"
+                                min="1"
+                                required
+                            >
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                Category
+                            </label>
+                            <select
+                                id="category"
+                                required>
+                                <option value="">
+                                    Select Category
+                                </option>
+                                <option>Food</option>
+                                <option>Travel</option>
+                                <option>Shopping</option>
+                                <option>Education</option>
+                                <option>Health</option>
+                                <option>Bills</option>
+                                <option>Entertainment</option>
+                                <option>Recharge</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>
+                                Date
+                            </label>
+                            <input
+                                type="date"
+                                id="expenseDate"
+                                required
+                            >
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                Payment Method
+                            </label>
+                            <select
+                                id="paymentMethod">
+                                <option>UPI</option>
+                                <option>Cash</option>
+                                <option>Debit Card</option>
+                                <option>Credit Card</option>
+                                <option>Bank Transfer</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            Description
+                        </label>
+                        <input
+                            type="text"
+                            id="description"
+                            placeholder="Example: Lunch"
+                        >
+                    </div>
+                    <button
+                        type="submit"
+                        class="save-btn">
+                        Save Expense
+                    </button>
+                    <button
+                        type="button"
+                        class="cancel-btn"
+                        onclick="resetForm()">
+                        Cancel
+                    </button>
+                </form>
+            </div>
+        </section>
+        <section
+            id="history"
+            class="section">
+            <h1>
+                Expense History
+            </h1>
+            <div class="content-box">
+                <div class="search-area">
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search expenses..."
+                    >
+                    <select
+                        id="filterCategory">
+                        <option value="all">
+                            All Categories
+                        </option>
+                        <option>Food</option>
+                        <option>Travel</option>
+                        <option>Shopping</option>
+                        <option>Education</option>
+                        <option>Health</option>
+                        <option>Bills</option>
+                        <option>Entertainment</option>
+                        <option>Recharge</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+                <div
+                    id="expenseList"
+                    class="expense-list">
+                </div>
+            </div>
+        </section>
+        <section
+            id="budget"
+            class="section">
+            <h1>
+                Monthly Budget
+            </h1>
+            <div class="content-box budget-box">
+                <div class="form-group">
+                    <label>
+                        Monthly Budget
+                    </label>
+                    <input
+                        type="number"
+                        id="budgetInput"
+                        placeholder="Enter budget"
+                        min="0"
+                    >
+                </div>
+                <button
+                    class="save-btn"
+                    onclick="saveBudget()">
+                    Save Budget
+                </button>
+                <div class="progress">
+                    <div
+                        id="progressBar"
+                        class="progress-bar">
+                    </div>
+                </div>
+                <p id="budgetInfo">
+                    ₹0 spent of ₹0
+                </p>
+            </div>
+        </section>
+        <section
+            id="reports"
+            class="section">
+            <h1>
+                Reports & Analysis
+            </h1>
+            <div class="content-box">
+                <h2>
+                    Category Spending
+                </h2>
+                <div
+                    id="categoryReport">
+                </div>
+            </div>
+            <div class="content-box">
+                <h2>
+                    Export Report
+                </h2>
+                <button
+                    class="save-btn"
+                    onclick="exportCSV()">
+                    📥 Export CSV
+                </button>
+            </div>
+        </section>
+    </main>
+</div>
+<script src="script.js"></script>
+</body>
+
+</html>
